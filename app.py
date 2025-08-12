@@ -83,6 +83,15 @@ gemini_api = os.getenv("gemini_api")
 horizon_api = os.getenv("horizon_api")
 gemini_api_2 = os.getenv("gemini_api_2")
 grok_api = os.getenv("grok_api")
+
+# Health check endpoint
+@app.get("/")
+async def root():
+    return {"status": "healthy", "message": "Data Analyst AI API is running"}
+
+@app.get("/health")
+async def health():
+    return {"status": "ok", "timestamp": time.time()}
 grok_fix_api = os.getenv("grok_fix_api")
 
 def make_json_serializable(obj):
@@ -2032,4 +2041,6 @@ async def aianalyst(request: Request):
 
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    import os
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run(app, host="0.0.0.0", port=port)
