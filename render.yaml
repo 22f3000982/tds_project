@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: data-analyst-ai
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: gemini_api
+        sync: false
+      - key: OCR_API_KEY
+        sync: false
+      - key: API_KEY
+        sync: false

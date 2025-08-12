@@ -121,6 +121,35 @@ print(response.json())
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
+## Deployment on Render
+
+### Quick Deploy Button
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/22f3000982/tds_proj_ar)
+
+### Manual Deployment Steps
+
+1. **Fork/Clone this repository**
+2. **Sign up for [Render](https://render.com/)**
+3. **Create a new Web Service:**
+   - Connect your GitHub repository
+   - Use the following settings:
+     - **Environment**: Python
+     - **Build Command**: `pip install -r requirements.txt`
+     - **Start Command**: `gunicorn app:app -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:$PORT`
+     - **Python Version**: 3.11.0
+
+4. **Add Environment Variables:**
+   - `gemini_api`: Your Gemini API key
+   - `OCR_API_KEY`: Your OCR.space API key
+   - `API_KEY`: Your additional API key (same as Gemini)
+
+5. **Deploy**: Render will automatically build and deploy your application
+
+### Render Configuration Files
+- `Procfile`: Specifies the command to run your application
+- `render.yaml`: Optional configuration file for Infrastructure as Code
+- `requirements.txt`: Updated with `gunicorn` for production deployment
+
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
