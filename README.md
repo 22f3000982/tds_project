@@ -15,8 +15,8 @@ An AI-powered data analysis application that processes CSV files, performs OCR o
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/22f3000982/tds_proj_ar.git
-cd tds_proj_ar
+git clone https://github.com/22f3000982/tds_project.git
+cd tds_project
 ```
 
 ### 2. Install Dependencies
@@ -124,7 +124,7 @@ print(response.json())
 ## Deployment on Render
 
 ### Quick Deploy Button
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/22f3000982/tds_proj_ar)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/22f3000982/tds_project)
 
 ### Manual Deployment Steps
 
@@ -165,6 +165,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ### Getting Help
 
-- Check the [Issues](https://github.com/22f3000982/tds_proj_ar/issues) page
+- Check the [Issues](https://github.com/22f3000982/tds_project/issues) page
 - Review the API documentation at `/docs` when the app is running
 - Ensure all dependencies are installed correctly
